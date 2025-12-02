@@ -1,11 +1,9 @@
-import React, { useState } from 'react';
-import axios from 'axios';
-import { Link, useNavigate } from 'react-router-dom';
-import styles from './loginStyles'; // <-- styles imported
+import React, { useState } from "react";
+import axios from "axios";
+import { Link } from "react-router-dom";
 
 const Login = () => {
-  const navigate = useNavigate();
-  const [form, setForm] = useState({ email: '', password: '' });
+  const [form, setForm] = useState({ email: "", password: "" });
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -17,9 +15,14 @@ const Login = () => {
       const res = await axios.post("http://127.0.0.1:8000/api/login", form);
       localStorage.setItem("token", res.data.token);
       alert("Login successful!");
-      navigate("/home");
+
+      // Redirect to external dashboard
+      window.location.href = "https://fleet.osmangoni.top/dashboard";
     } catch (error) {
-      alert("Login Failed: " + (error.response?.data?.message || "Please check your credentials."));
+      alert(
+        "Login Failed: " +
+          (error.response?.data?.message || "Please check your credentials.")
+      );
     }
   };
 
@@ -29,9 +32,10 @@ const Login = () => {
         <h2 style={styles.heading}>Welcome Back!</h2>
 
         <form onSubmit={handleSubmit} style={styles.form}>
-
           <div style={styles.formGroup}>
-            <label htmlFor="email" style={styles.label}>Email Address:</label>
+            <label htmlFor="email" style={styles.label}>
+              Email Address:
+            </label>
             <input
               type="email"
               id="email"
@@ -43,7 +47,9 @@ const Login = () => {
           </div>
 
           <div style={styles.formGroup}>
-            <label htmlFor="password" style={styles.label}>Password:</label>
+            <label htmlFor="password" style={styles.label}>
+              Password:
+            </label>
             <input
               type="password"
               id="password"
@@ -54,15 +60,101 @@ const Login = () => {
             />
           </div>
 
-          <button type="submit" style={styles.button}>Login</button>
+          <button type="submit" style={styles.button}>
+            Login
+          </button>
         </form>
 
-        <p style={styles.registerLink}>
-          Don't have an account? <Link to="/" style={styles.link}>Sign Up</Link>
+        <p style={styles.linkText}>
+          Don't have an account?{" "}
+          <Link to="/" style={styles.link}>
+            Sign Up
+          </Link>
         </p>
       </div>
     </div>
   );
+};
+
+const styles = {
+  container: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "100vh",
+    width: "100vw",
+    margin: 0,
+    padding: 0,
+    backgroundColor: "#e6e8e6",
+  },
+
+  card: {
+    backgroundColor: "#ffffff",
+    padding: "40px",
+    borderRadius: "15px",
+    boxShadow: "0 8px 30px rgba(0, 0, 0, 0.15)",
+    width: "100%",
+    maxWidth: "450px",
+    textAlign: "center",
+  },
+
+  heading: {
+    fontSize: "30px",
+    marginBottom: "30px",
+    color: "#1a4e95",
+  },
+
+  form: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "20px",
+  },
+
+  formGroup: {
+    textAlign: "left",
+  },
+
+  label: {
+    display: "block",
+    marginBottom: "8px",
+    fontSize: "14px",
+    color: "#555",
+    fontWeight: "600",
+  },
+
+  input: {
+    width: "calc(100% - 24px)",
+    padding: "12px",
+    border: "1px solid #ccc",
+    borderRadius: "8px",
+    fontSize: "16px",
+    boxSizing: "border-box",
+  },
+
+  button: {
+    backgroundColor: "#4a90e2",
+    color: "white",
+    padding: "12px 20px",
+    border: "none",
+    borderRadius: "8px",
+    fontSize: "16px",
+    cursor: "pointer",
+    marginTop: "10px",
+    transition: "background-color 0.3s ease",
+    fontWeight: "bold",
+  },
+
+  linkText: {
+    marginTop: "25px",
+    fontSize: "15px",
+    color: "#666",
+  },
+
+  link: {
+    color: "#1a4e95",
+    textDecoration: "none",
+    fontWeight: "bold",
+  },
 };
 
 export default Login;
